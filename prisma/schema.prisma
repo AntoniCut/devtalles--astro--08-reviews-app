@@ -1,0 +1,19 @@
+// Esquema sincronizado con la tabla Place en Neon (clase 17-05).
+// Tras cambios en la base: pnpm db:pull y pnpm db:generate
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model Place {
+    id          Int     @id @default(autoincrement())
+    title       String  @db.VarChar
+    description String  @db.VarChar
+    avg_rating  Decimal @db.Decimal
+    image       String  @db.VarChar
+}

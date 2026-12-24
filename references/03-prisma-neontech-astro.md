@@ -14,7 +14,7 @@ Documentación consultada con Context7: [Prisma Docs](https://www.prisma.io/docs
 4. `npx prisma db pull` — genera el modelo `Place` desde la base remota.
 5. `pnpm add @prisma/client` y `npx prisma generate` — cliente listo para importar.
 6. Creá `src/db/index.ts` con una instancia exportada de `PrismaClient`.
-7. En `src/pages/index.astro` (bloque `---` del servidor): `await prisma.place.findMany()` y verificá el resultado en la consola del dev server.
+7. En `src/pages/index.astro` (bloque `---` del servidor): `await prisma.place.findMany()` y logueá con `@antonydevtech/dev-logger` (`log.info("places => ", places)`).
 
 ## Comandos que importan
 
@@ -82,11 +82,13 @@ El frontmatter y el código de nivel superior en `.astro` corren en el **servido
 
 ```astro
 ---
+import { createLogger } from "@antonydevtech/dev-logger";
 import { prisma } from "@/src/db";
 
+const log = createLogger({ scope: "index" });
 const places = await prisma.place.findMany();
 
-console.log(places);
+log.info("places => ", places);
 ---
 ```
 

@@ -25,3 +25,9 @@ pnpm-debug.log*
 
 # workflow
 workflow/
+
+# Prisma init (skills de agente, opcional local)
+skills-lock.json
+.claude/
+.windsurf/
+.agents/

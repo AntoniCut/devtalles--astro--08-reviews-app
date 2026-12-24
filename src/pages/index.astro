@@ -6,12 +6,33 @@
     *  -----------------------------------------------------  *
  */
 
+/** - `logger de desarrollo` */
+import { createLogger } from "@antonydevtech/dev-logger";
+
+
 /** - `tarjeta de un lugar` */
 import PlaceCard from "@/src/components/PlaceCard.astro";
 
 
 /** - `plantilla principal` */
 import MainLayout from "@/src/layouts/MainLayout.astro";
+
+
+/** - `cliente de base de datos` */
+import { prisma } from "@/src/db";
+
+
+/** - `logger de la página de inicio` */
+const log = createLogger({
+    scope: "index",
+});
+
+/** - `todos los lugares en Neon` */
+const places = await prisma.place.findMany();
+
+//log  -----  registrar los lugares obtenidos  -----
+log.info("places => ", places);
+//log  ---------------------------------------------
 
 ---
 

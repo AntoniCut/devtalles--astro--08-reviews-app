@@ -11,15 +11,23 @@
         "build": "astro build",
         "preview": "astro preview",
         "astro": "astro",
-        "format": "prettier --write \"**/*.{js,ts,astro,mjs}\" && node scripts/post-prettier-style.mjs"
+        "format": "prettier --write \"**/*.{js,ts,astro,mjs}\" && node scripts/post-prettier-style.mjs",
+        "db:pull": "prisma db pull",
+        "db:generate": "prisma generate",
+        "postinstall": "prisma generate"
     },
     "dependencies": {
+        "@antonydevtech/dev-logger": "^0.1.1",
+        "@prisma/client": "5.22.0",
         "@tailwindcss/vite": "^4.3.5",
         "astro": "^7.5.3",
         "tailwindcss": "^4.3.5"
     },
     "devDependencies": {
+        "@astrojs/check": "^0.9.12",
         "prettier": "^3.10.3",
-        "prettier-plugin-astro": "^1.1.2"
+        "prettier-plugin-astro": "^1.1.2",
+        "prisma": "5.22.0",
+        "typescript": "5.9.3"
     }
 }

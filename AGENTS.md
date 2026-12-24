@@ -1,10 +1,10 @@
 ## Project
 
-Reviews App: an Astro 7 app that follows section 17 (Server Islands - Prisma) of the DevTalles Astro course. It lists places and their reviews. Only class 17-04 (project start) is implemented.
+Reviews App: an Astro 7 app that follows section 17 (Server Islands - Prisma) of the DevTalles Astro course. It lists places and their reviews. Classes through 17-06 (Prisma setup and `findMany` probe on `/`) are in progress.
 
 Course material lives outside this repository in `/home/antonydev/antonydev-scrapping-cursos/devtalles/astro/`: `clases/17-*.md`, `transcripciones/17-*.srt` and `INDICE.md`. Downloadable resources are in `/home/antonydev/antonydev-recursos-descargables-cursos/devtalles/astro/seccion-17-server-islands-prisma/`. Read the class file and its transcript before implementing a class, and implement only the requested class.
 
-Stack: Astro 7, Tailwind v4 through `@tailwindcss/vite` and `ClientRouter` (View Transitions). Planned for later classes and not installed yet: Prisma, NeonTech (PostgreSQL), Server Actions and Server Islands. The course does not use React or other UI integrations.
+Stack: Astro 7, Tailwind v4 through `@tailwindcss/vite` and `ClientRouter` (View Transitions). Data: PostgreSQL on Neon (`DATABASE_URL` in `.env`) and Prisma 5 (`prisma`, `@prisma/client`). Planned for later classes: Server Actions and Server Islands. The course does not use React or other UI integrations.
 
 ## Development
 
@@ -24,6 +24,7 @@ Manage the background server with `pnpm astro dev stop`, `pnpm astro dev status`
 - Client scripts listen to `astro:page-load`, not `DOMContentLoaded`, because `ClientRouter` swaps pages.
 - Imports use the `@/*` alias, which maps to the repository root (`@/src/...`).
 - Code comments and UI copy are in Spanish.
+- Server-side logging uses `@antonydevtech/dev-logger` (`createLogger`), not raw `console.log`.
 
 ## Project map
 
@@ -33,7 +34,9 @@ Manage the background server with `pnpm astro dev stop`, `pnpm astro dev status`
 | `src/components/` | `PlaceCard`, `Star` |
 | `src/pages/` | `/` |
 | `src/actions/` | Reserved for server actions |
+| `src/db/` | Shared `PrismaClient` |
 | `src/styles/` | Tailwind entry point |
+| `prisma/` | `schema.prisma` |
 | `references/` | Project notes |
 | `scripts/` | `post-prettier-style.mjs` |
 
