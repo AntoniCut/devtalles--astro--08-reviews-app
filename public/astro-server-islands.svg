@@ -22,7 +22,7 @@
     />
     <style>
         .bg {
-            fill: #e2e8f0;
+            fill: #000000;
         }
         .shell {
             fill: #f8fafc;
