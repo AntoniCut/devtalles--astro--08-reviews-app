@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+    <!-- Fondo -->
+    <rect width="128" height="128" rx="24" class="bg" />
+    <!-- Capa estática (shell) -->
+    <rect class="shell" x="16" y="24" width="56" height="80" rx="8" stroke-width="3" />
+    <rect class="shell-line" x="28" y="40" width="32" height="6" rx="3" />
+    <rect class="shell-line" x="28" y="54" width="24" height="6" rx="3" />
+  <!-- Indicador de carga diferida hacia la isla -->
+  <path
+    class="defer"
+    d="M72 72h10"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-dasharray="5 5"
+  />
+  <!-- Server Island -->
+    <rect class="island" x="68" y="52" width="48" height="52" rx="10" />
+    <!-- Estrella (reviews) -->
+    <path
+        class="star"
+        d="M92 70.5 95.4 80.2 105.8 81.1 98.1 87.8 100.4 98 92 93 83.6 98 85.9 87.8 78.2 81.1 88.6 80.2Z"
+    />
+    <style>
+        .bg {
+            fill: #e2e8f0;
+        }
+        .shell {
+            fill: #f8fafc;
+            stroke: #64748b;
+        }
+        .shell-line {
+            fill: #cbd5e1;
+        }
+        .defer {
+            stroke: #94a3b8;
+        }
+        .island {
+            fill: #7c3aed;
+        }
+        .star {
+            fill: #fbbf24;
+        }
+        @media (prefers-color-scheme: dark) {
+            .bg {
+                fill: #0f172a;
+            }
+            .shell {
+                fill: #1e293b;
+                stroke: #94a3b8;
+            }
+            .shell-line {
+                fill: #475569;
+            }
+            .defer {
+                stroke: #64748b;
+            }
+            .island {
+                fill: #a78bfa;
+            }
+            .star {
+                fill: #fcd34d;
+            }
+        }
+    </style>
+</svg>

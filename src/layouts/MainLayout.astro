@@ -1,0 +1,34 @@
+---
+
+/*
+    *  -----------------------------------------------------------------  *
+    *  -----  MainLayout.astro  --  /src/layouts/MainLayout.astro  -----  *
+    *  -----------------------------------------------------------------  *
+ */
+
+/** - `enrutador del lado del cliente para las View Transitions` */
+import { ClientRouter } from "astro:transitions";
+
+
+/** - `estilos globales de Tailwind` */
+import "@/src/styles/global.css";
+
+---
+
+<html lang="es">
+
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/astro-server-islands.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="generator" content={Astro.generator} />
+        <title>Reviews App</title>
+        <ClientRouter />
+    </head>
+    <body class="bg-gray-200">
+        <main class="container m-auto max-w-5xl px-5 mt-20">
+            <slot />
+        </main>
+    </body>
+
+</html>
