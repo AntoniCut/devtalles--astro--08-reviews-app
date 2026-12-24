@@ -100,4 +100,4 @@ Si el cómputo está en **Idle** (scale to zero), la primera conexión o consult
 
 ## Siguiente paso
 
-Clase **17-06**: guía local [Prisma con Neon y Astro](./prisma-neontech-astro.md). Para migraciones futuras, cadena pooled + directa según [Prisma migrations on Neon](https://neon.com/docs/guides/prisma-migrations).
+Clase **17-06**: guía local [Prisma con Neon y Astro](./03-prisma-neontech-astro.md). Para migraciones futuras, cadena pooled + directa según [Prisma migrations on Neon](https://neon.com/docs/guides/prisma-migrations).

@@ -4,7 +4,7 @@
 
 Documentación consultada con Context7: [Prisma Docs](https://www.prisma.io/docs).
 
-**Prerequisito:** [Neon: PostgreSQL serverless](./neon-postgresql-serverless.md) — tabla `Place`, datos del Gist y `DATABASE_URL` en `.env`.
+**Prerequisito:** [Neon: PostgreSQL serverless](./02-neon-postgresql-serverless.md) — tabla `Place`, datos del Gist y `DATABASE_URL` en `.env`.
 
 ## Ruta rápida
 
@@ -60,7 +60,7 @@ Campos opcionales en la base aparecen con `?` en el modelo. `@map` / `@@map` sol
 | -------- | ------------ |
 | `DATABASE_URL` | Cadena PostgreSQL de Neon; la lee `schema.prisma` vía `env("DATABASE_URL")`. |
 
-En el modal **Connect** de Neon copiá la cadena de **tu** proyecto (pooler recomendado para la app). Detalle pooled vs directa: [neon-postgresql-serverless.md](./neon-postgresql-serverless.md#cadenas-de-conexión). Para **migraciones** futuras con `prisma migrate`, Neon y Prisma suelen pedir una URL directa aparte; en esta clase solo introspectamos una base ya existente.
+En el modal **Connect** de Neon copiá la cadena de **tu** proyecto (pooler recomendado para la app). Detalle pooled vs directa: [Neon: cadenas de conexión](./02-neon-postgresql-serverless.md#cadenas-de-conexión). Para **migraciones** futuras con `prisma migrate`, Neon y Prisma suelen pedir una URL directa aparte; en esta clase solo introspectamos una base ya existente.
 
 `.env` no va a git. `.env.template` sí puede ir, con valores de ejemplo.
 
