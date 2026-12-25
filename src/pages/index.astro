@@ -18,21 +18,25 @@ import PlaceCard from "@/src/components/PlaceCard.astro";
 import MainLayout from "@/src/layouts/MainLayout.astro";
 
 
-/** - `cliente de base de datos` */
-import { prisma } from "@/src/db";
+/** - `actions del servidor` */
+import { actions } from "astro:actions";
 
 
 /** - `logger de la página de inicio` */
 const log = createLogger({
-    scope: "index",
+    scope: "----- index.astro -----",
 });
 
-/** - `todos los lugares en Neon` */
-const places = await prisma.place.findMany();
+/** - `resultado de la action de lugares` */
+const { data, error } = await Astro.callAction(actions.getPlaces, undefined);
 
-//log  -----  registrar los lugares obtenidos  -----
-log.info("places => ", places);
-//log  ---------------------------------------------
+//log  -----  registrar data y error de la action  -----
+log.info("data => ", data);
+log.info("error => ", error);
+//log  ---------------------------------------------------
+
+/** - `lugares a pintar, o arreglo vacío si falla` */
+const places = data ?? [];
 
 ---
 
@@ -43,7 +47,9 @@ log.info("places => ", places);
 
     <div class="grid grid-cols-3 gap-4">
 
-        <PlaceCard />
+        {places.map((place) => (
+            <PlaceCard />
+        ))}
     </div>
 
 </MainLayout>

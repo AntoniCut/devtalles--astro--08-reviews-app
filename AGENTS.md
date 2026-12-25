@@ -1,10 +1,10 @@
 ## Project
 
-Reviews App: an Astro 7 app that follows section 17 (Server Islands - Prisma) of the DevTalles Astro course. It lists places and their reviews. Classes through 17-06 (Prisma setup and `findMany` probe on `/`) are in progress.
+Reviews App: an Astro 7 app that follows section 17 (Server Islands - Prisma) of the DevTalles Astro course. It lists places and their reviews. Classes through 17-07 (Server Actions with Prisma: `getPlaces` and Node adapter) are in progress.
 
 Course material lives outside this repository in `/home/antonydev/antonydev-scrapping-cursos/devtalles/astro/`: `clases/17-*.md`, `transcripciones/17-*.srt` and `INDICE.md`. Downloadable resources are in `/home/antonydev/antonydev-recursos-descargables-cursos/devtalles/astro/seccion-17-server-islands-prisma/`. Read the class file and its transcript before implementing a class, and implement only the requested class.
 
-Stack: Astro 7, Tailwind v4 through `@tailwindcss/vite` and `ClientRouter` (View Transitions). Data: PostgreSQL on Neon (`DATABASE_URL` in `.env`) and Prisma 5 (`prisma`, `@prisma/client`). Planned for later classes: Server Actions and Server Islands. The course does not use React or other UI integrations.
+Stack: Astro 7, Tailwind v4 through `@tailwindcss/vite` and `ClientRouter` (View Transitions). Data: PostgreSQL on Neon (`DATABASE_URL` in `.env`) and Prisma 5 (`prisma`, `@prisma/client`). Adapter: `@astrojs/node` (`output: "static"`, the Astro 7 equivalent of the course `hybrid`). Planned for later classes: Server Islands. The course does not use React or other UI integrations.
 
 ## Development
 
@@ -33,7 +33,7 @@ Manage the background server with `pnpm astro dev stop`, `pnpm astro dev status`
 | `src/layouts/` | `MainLayout` |
 | `src/components/` | `PlaceCard`, `Star` |
 | `src/pages/` | `/` |
-| `src/actions/` | Reserved for server actions |
+| `src/actions/` | `getPlaces` (`places/get-places.action.ts`) |
 | `src/db/` | Shared `PrismaClient` |
 | `src/styles/` | Tailwind entry point |
 | `prisma/` | `schema.prisma` |

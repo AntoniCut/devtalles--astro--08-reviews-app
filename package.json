@@ -18,6 +18,7 @@
     },
     "dependencies": {
         "@antonydevtech/dev-logger": "^0.1.1",
+        "@astrojs/node": "^11.2.2",
         "@prisma/client": "5.22.0",
         "@tailwindcss/vite": "^4.3.5",
         "astro": "^7.5.3",

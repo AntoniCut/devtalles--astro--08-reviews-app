@@ -111,4 +111,4 @@ Un ORM traduce entre modelos en código y filas en Postgres: ayuda con tipos, pa
 
 ## Siguiente paso
 
-Clase **17-07**: centralizar acceso a datos en **Server Actions** (`src/actions/`) en lugar de llamar a Prisma directamente desde cada página. Así podés cambiar consultas o incluso la fuente de datos sin tocar todas las vistas.
+Hecho en **17-07**: [Server Actions con Prisma](./04-server-actions-prisma.md) — `getPlaces` y Node adapter.
