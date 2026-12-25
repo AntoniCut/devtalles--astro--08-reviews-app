@@ -21,6 +21,12 @@ git fetch origin main
 #  -----  asegurar que el clon esta en main  -----
 git checkout main
 
+#  -----  si el script todavia no esta en git, quitar la copia suelta para que el pull pueda escribirla  -----
+if ! git ls-files --error-unmatch scripts/deploy-vps.sh >/dev/null 2>&1; then
+    #  -----  borrar la copia untracked del script de deploy  -----
+    rm -f scripts/deploy-vps.sh
+fi
+
 #  -----  avanzar solo si el pull es fast-forward  -----
 git pull --ff-only origin main
 
