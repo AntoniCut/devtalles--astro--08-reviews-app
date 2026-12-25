@@ -1,0 +1,56 @@
+---
+
+/*
+    *  -------------------------------------------------  *
+    *  -----  404.astro  --  /src/pages/404.astro  -----  *
+    *  -------------------------------------------------  *
+ */
+
+/** - `icono de estrella decorativo` */
+import Star from "@/src/components/Star.astro";
+
+
+/** - `plantilla de página no encontrada` */
+import NotFoundLayout from "@/src/layouts/404Layout.astro";
+
+
+//  -----  responder como página no encontrada  -----
+Astro.response.status = 404;
+
+//  -----  texto del estado http  -----
+Astro.response.statusText = "Not found";
+
+---
+
+<NotFoundLayout>
+
+    <section class="w-full max-w-md rounded-lg border border-gray-700 bg-gray-800 px-8 py-10 text-center shadow-md sm:px-10 sm:py-12">
+        <h1 class="text-7xl font-extrabold leading-none tracking-tight text-white tabular-nums sm:text-8xl">
+            404
+        </h1>
+
+        <div class="mt-5 flex justify-center gap-1" aria-hidden="true">
+
+            <Star />
+            <Star />
+            <Star />
+        </div>
+
+        <p class="mt-6 text-lg font-semibold leading-snug text-white">
+            No encontramos esa página.
+        </p>
+
+        <p class="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-slate-300">
+            El lugar puede no existir o la URL puede estar incompleta. Revisá el
+            enlace o volvé al listado.
+        </p>
+
+        <a
+            href="/"
+            class="mt-8 inline-flex items-center justify-center rounded-lg bg-blue-200 px-6 py-3 text-sm font-semibold text-blue-900 transition-colors hover:bg-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-100"
+        >
+            Volver a lugares
+        </a>
+    </section>
+
+</NotFoundLayout>

@@ -1,0 +1,61 @@
+---
+
+/*
+    *  ---------------------------------------------------------------  *
+    *  -----  404Layout.astro  --  /src/layouts/404Layout.astro  -----  *
+    *  ---------------------------------------------------------------  *
+ */
+
+/** - `enrutador del lado del cliente para las View Transitions` */
+import { ClientRouter } from "astro:transitions";
+
+
+/** - `estilos globales de Tailwind` */
+import "@/src/styles/global.css";
+
+
+
+/** - `properties del layout de página no encontrada` */
+interface Props {
+
+    /** - `título de la pestaña` */
+    title?: string;
+
+    /** - `descripción para buscadores` */
+    description?: string;
+}
+
+
+
+/** - `textos del documento, con sus valores por defecto` */
+const {
+    title = "Página no encontrada",
+    description = "La dirección pedida no existe en Reviews App.",
+} = Astro.props;
+
+---
+
+<html lang="es">
+
+    <head>
+        <meta charset="utf-8" />
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="/astro-server-islands.svg"
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta name="robots" content="noindex" />
+        <ClientRouter />
+    </head>
+
+    <body class="min-h-dvh flex flex-col bg-gray-200">
+        <main class="container m-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-5 py-6">
+            <slot />
+        </main>
+    </body>
+
+</html>
