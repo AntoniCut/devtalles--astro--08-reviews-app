@@ -84,7 +84,7 @@ const averageRating = Number(place.avg_rating);
 
     <div class="flex flex-wrap justify-center items-stretch gap-5">
 
-        <div class="flex h-full min-h-96 w-full min-w-0 flex-[1_1_18rem] max-w-lg flex-col bg-white/80 p-5 rounded-xl dark:bg-white dark:text-gray-900">
+        <div class="flex min-h-96 w-full min-w-0 flex-[1_1_18rem] max-w-lg flex-col self-stretch bg-white/80 p-5 rounded-xl dark:bg-white dark:text-gray-900">
 
             <h1 class="text-2xl font-extrabold">
                 #{id} {place.title}
@@ -100,14 +100,20 @@ const averageRating = Number(place.avg_rating);
                 -----  `slot="fallback"` es una directiva de Astro para que se muestre un fallback cuando el componente se cargue.
                 ----------------------------
             -->
-            <Availability server:defer placeId={place.id.toString()}>
-                <p
-                    slot="fallback"
-                    class="bg-gray-300 mt-5 text-center rounded-xl p-2 animate-pulse"
-                >
-                    Espere
-                </p>
-            </Availability>
+            <div class="flex flex-1 items-center">
+
+                <div class="w-full">
+
+                    <Availability server:defer placeId={place.id.toString()}>
+                        <p
+                            slot="fallback"
+                            class="bg-gray-300 mt-5 text-center rounded-xl p-2 animate-pulse"
+                        >
+                            Espere
+                        </p>
+                    </Availability>
+                </div>
+            </div>
         </div>
 
         <div class="flex h-full min-h-96 w-full min-w-0 flex-[1_1_18rem] max-w-lg overflow-hidden rounded-xl bg-white/80 dark:bg-white">
