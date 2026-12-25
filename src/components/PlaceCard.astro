@@ -1,24 +1,32 @@
 ---
+
 /*
- *  ------------------------------------------------------------------  *
- *  -----  PlaceCard.astro  --  /src/components/PlaceCard.astro  -----  *
- *  ------------------------------------------------------------------  *
+    *  ------------------------------------------------------------------  *
+    *  -----  PlaceCard.astro  --  /src/components/PlaceCard.astro  -----  *
+    *  ------------------------------------------------------------------  *
  */
 
 /** - `componente Image de Astro` */
 import { Image } from "astro:assets";
 
+
 /** - `fila de estrellas y badge de calificación` */
 import PlaceRating from "@/src/components/PlaceRating.astro";
+
 
 /** - `modelo Place generado por Prisma` */
 import type { Place } from "@prisma/client";
 
+
+
 /** - `properties del componente` */
 interface Props {
+
     /** - `lugar a mostrar en la tarjeta` */
     place: Place;
 }
+
+
 
 /** - `properties recibidas` */
 const { place } = Astro.props;
@@ -28,9 +36,11 @@ const imageUrl = `/assets/images/${place.image}`;
 
 /** - `promedio de reseñas como número` */
 const averageRating = Number(place.avg_rating);
+
 ---
 
 <div class="shadow-md rounded-lg w-52 bg-gray-800 border-gray-700">
+
     <a href={`/place/${place.id}`}>
         <Image
             class="pb-2 rounded-lg overflow-hidden"
@@ -43,10 +53,12 @@ const averageRating = Number(place.avg_rating);
     </a>
 
     <div class="px-4 pb-4">
+
         <h3 class="font-semibold text-base tracking-tight text-white leading-snug">
             {place.title}
         </h3>
 
         <PlaceRating class="mt-2 mb-2" rating={averageRating} />
     </div>
+
 </div>

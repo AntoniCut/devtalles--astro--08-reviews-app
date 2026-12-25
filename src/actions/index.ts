@@ -8,6 +8,10 @@
 import { getPlaces } from "@/src/actions/places/get-places.action";
 
 
+/** - `action que simula disponibilidad por id` */
+import { getAvailabilityById } from "@/src/actions/places/get-availability-by-id.action";
+
+
 /**
  * -------------------------
  * -----  `server {}`  -----
@@ -16,4 +20,5 @@ import { getPlaces } from "@/src/actions/places/get-places.action";
  */
 export const server = {
     getPlaces,
+    getAvailabilityById,
 };

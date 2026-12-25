@@ -38,9 +38,9 @@ export const listPlaces = async () => {
         return places;
     }
 
-    //  -----  atrapar el error  -----
     catch (error) {
 
+        //  -----  atrapar el error  -----
         //  -----  registrar el error en el servidor  -----
         log.error("error => ", error);
 
