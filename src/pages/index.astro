@@ -42,13 +42,13 @@ const places = data ?? [];
 
 <MainLayout>
 
-    <h1 class="text-3xl font-extrabold">Lugares</h1>
-    <p>Mostrar los lugares para reseñas</p>
+    <h1 class="text-2xl font-extrabold text-center mb-2">Lugares</h1>
+    <p class="text-center text-sm mb-5">Mostrar los lugares para reseñas</p>
 
-    <div class="grid grid-cols-3 gap-4">
+    <div class="flex flex-wrap justify-center gap-5">
 
         {places.map((place) => (
-            <PlaceCard />
+            <PlaceCard place={place} />
         ))}
     </div>
 

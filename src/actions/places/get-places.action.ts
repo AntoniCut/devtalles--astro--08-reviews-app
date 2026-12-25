@@ -42,9 +42,9 @@ export const getPlaces = defineAction({
             return places;
         }
 
-        //  -----  si la consulta falla, registrar y lanzar el error  -----
         catch (error) {
 
+            //  -----  si la consulta falla, registrar y lanzar el error  -----
             //  -----  si la consulta falla, registrar y lanzar  -----
             //  -----  registrar el error en el servidor  -----
             log.error("error => ", error);
