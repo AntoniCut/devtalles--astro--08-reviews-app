@@ -9,6 +9,7 @@
         "dev": "astro dev --background --open",
         "stop": "astro dev stop",
         "build": "astro build",
+        "build:node": "SITE=https://devtalles.antonydev.tech BASE=/astro/08-reviews-app/ astro build",
         "preview": "node scripts/preview.mjs",
         "preview:stop": "astro preview stop",
         "astro": "astro",

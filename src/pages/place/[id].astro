@@ -22,6 +22,10 @@ import PlaceRating from "@/src/components/PlaceRating.astro";
 import MainLayout from "@/src/layouts/MainLayout.astro";
 
 
+/** - `prefijo de rutas públicas según el base de Astro` */
+import { withBase } from "@/src/consts";
+
+
 /** - `consulta compartida de lugares (getStaticPaths no puede usar callAction)` */
 import { listPlaces } from "@/src/actions/places/list-places";
 
@@ -69,7 +73,7 @@ const { place } = Astro.props;
 const { id } = Astro.params;
 
 /** - `ruta pública de la imagen del lugar` */
-const imageUrl = `/assets/images/${place.image}`;
+const imageUrl = withBase(`/assets/images/${place.image}`);
 
 /** - `promedio de reseñas como número` */
 const averageRating = Number(place.avg_rating);

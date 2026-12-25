@@ -10,6 +10,10 @@
 import { ClientRouter } from "astro:transitions";
 
 
+/** - `prefijo de rutas públicas según el base de Astro` */
+import { withBase } from "@/src/consts";
+
+
 /** - `estilos globales de Tailwind` */
 import "@/src/styles/global.css";
 
@@ -22,7 +26,7 @@ import "@/src/styles/global.css";
         <link
             rel="icon"
             type="image/svg+xml"
-            href="/astro-server-islands.svg"
+            href={withBase("/astro-server-islands.svg")}
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="generator" content={Astro.generator} />
