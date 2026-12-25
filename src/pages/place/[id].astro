@@ -10,6 +10,10 @@
 import { Image } from "astro:assets";
 
 
+/** - `island de disponibilidad bajo demanda` */
+import Availability from "@/src/components/Availability.astro";
+
+
 /** - `fila de estrellas y badge de calificación` */
 import PlaceRating from "@/src/components/PlaceRating.astro";
 
@@ -86,7 +90,20 @@ const averageRating = Number(place.avg_rating);
 
             <PlaceRating class="mt-4" rating={averageRating} />
 
-            <!--  TODO: Server Island (próxima clase)  -->
+            <!-- 
+                -----  Server Islands  -----
+                -----  `server:defer` es una directiva de Astro para que el componente se cargue de forma diferida.
+                -----  `slot="fallback"` es una directiva de Astro para que se muestre un fallback cuando el componente se cargue.
+                ----------------------------
+            -->
+            <Availability server:defer placeId={place.id.toString()}>
+                <p
+                    slot="fallback"
+                    class="bg-gray-300 mt-5 text-center rounded-xl p-2 animate-pulse"
+                >
+                    Espere
+                </p>
+            </Availability>
         </div>
 
         <div class="flex h-full min-h-96 w-full min-w-0 flex-[1_1_18rem] max-w-lg overflow-hidden rounded-xl bg-white/80">

@@ -1,0 +1,63 @@
+---
+
+/*
+    *  ------------------------------------------------------------------------  *
+    *  -----  Availability.astro  --  /src/components/Availability.astro  -----  *
+    *  ------------------------------------------------------------------------  *
+ */
+
+/** - `logger de desarrollo` */
+import { createLogger } from "@antonydevtech/dev-logger";
+
+
+/** - `actions del servidor` */
+import { actions } from "astro:actions";
+
+
+/** - `el island se renderiza bajo demanda, no en el build` */
+export const prerender = false;
+
+
+
+/** - `properties del componente` */
+interface Props {
+
+    /** - `id del lugar a consultar` */
+    placeId: string;
+}
+
+
+
+/** - `logger del island de disponibilidad` */
+const log = createLogger({
+    scope: "----- Availability.astro -----",
+});
+
+/** - `properties recibidas` */
+const { placeId } = Astro.props;
+
+/** - `resultado de la action de disponibilidad` */
+const { data, error } = await Astro.callAction(
+    actions.getAvailabilityById,
+    placeId,
+);
+
+//  -----  si la action no devolvió data, fallar  -----
+if (!data) {
+    //  -----  registrar el error en el servidor  -----
+    log.error("error => ", error);
+
+    //  -----  lanzar el mismo mensaje que el curso  -----
+    throw new Error("No data returned from actions.getAvailabilityById");
+}
+
+/** - `cupo y texto a mostrar` */
+const { isAvailable, message } = data;
+
+---
+
+{isAvailable ? (
+    <p class="bg-blue-300 mt-5 text-center rounded-xl p-2">{message}</p>
+) : (
+    <p class="bg-red-300 mt-5 text-center rounded-xl p-2">{message}</p>
+)}
