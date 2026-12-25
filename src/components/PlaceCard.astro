@@ -10,8 +10,8 @@
 import { Image } from "astro:assets";
 
 
-/** - `estrella de la calificación` */
-import Star from "@/src/components/Star.astro";
+/** - `fila de estrellas y badge de calificación` */
+import PlaceRating from "@/src/components/PlaceRating.astro";
 
 
 /** - `modelo Place generado por Prisma` */
@@ -57,19 +57,7 @@ const averageRating = Number(place.avg_rating);
             {place.title}
         </h3>
 
-        <div class="flex items-center mt-2 mb-2">
-
-            <div class="flex flex-1">
-
-                {Array.from({ length: averageRating }, () => (
-                    <Star />
-                ))}
-            </div>
-
-            <span class="text-xs font-semibold mr-2 px-2.5 py-0.5 rounded bg-blue-200 text-blue-800 ml-3">
-                {averageRating}
-            </span>
-        </div>
+        <PlaceRating class="mt-2 mb-2" rating={averageRating} />
     </div>
 
 </div>

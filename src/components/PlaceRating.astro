@@ -1,0 +1,47 @@
+---
+
+/*
+    *  --------------------------------------------------------------------  *
+    *  -----  PlaceRating.astro  --  /src/components/PlaceRating.astro  -----  *
+    *  --------------------------------------------------------------------  *
+ */
+
+/** - `icono de estrella` */
+import Star from "@/src/components/Star.astro";
+
+
+
+/** - `properties del componente` */
+interface Props {
+
+    /** - `promedio de reseñas (entero de estrellas a mostrar)` */
+    rating: number;
+
+    /** - `clases Tailwind opcionales del contenedor` */
+    class?: string;
+}
+
+
+
+/** - `properties recibidas` */
+const { rating, class: className } = Astro.props;
+
+/** - `cantidad de estrellas llenas` */
+const averageRating = Number(rating);
+
+---
+
+<div class:list={["flex items-center", className]}>
+
+    <div class="flex flex-1">
+
+        {Array.from({ length: averageRating }, () => (
+            <Star />
+        ))}
+    </div>
+
+    <span class="text-xs font-semibold mr-2 px-2.5 py-0.5 rounded bg-blue-200 text-blue-800 ml-3">
+        {averageRating}
+    </span>
+
+</div>
