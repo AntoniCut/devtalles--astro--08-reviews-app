@@ -1,0 +1,35 @@
+---
+
+/*
+    *  ------------------------------------------------------------  *
+    *  -----  Header.astro  --  /src/components/Header.astro  -----  *
+    *  ------------------------------------------------------------  *
+ */
+
+/** - `prefijo de rutas públicas según el base de Astro` */
+import { withBase } from "@/src/consts";
+
+---
+
+<header class="w-full border-b border-gray-700 bg-gray-800">
+
+    <div class="container m-auto flex w-full max-w-5xl items-center px-5 py-3">
+
+        <a
+            href={withBase("/")}
+            class="inline-flex items-center gap-3 rounded-md text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-100"
+        >
+            <img
+                src={withBase("/astro-server-islands.svg")}
+                alt=""
+                width="32"
+                height="32"
+                class="h-8 w-8 rounded-md"
+            />
+            <span class="text-base font-semibold tracking-tight">
+                08 - Review App
+            </span>
+        </a>
+    </div>
+
+</header>
