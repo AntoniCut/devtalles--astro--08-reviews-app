@@ -14,6 +14,10 @@ import { ClientRouter } from "astro:transitions";
 import Header from "@/src/components/Header.astro";
 
 
+/** - `script inline que evita el flash de tema al navegar` */
+import ThemeScript from "@/src/components/ThemeScript.astro";
+
+
 /** - `prefijo de rutas públicas según el base de Astro` */
 import { withBase } from "@/src/consts";
 
@@ -48,19 +52,23 @@ const {
     <head>
         <meta charset="utf-8" />
         <link
+            id="app-favicon"
             rel="icon"
             type="image/svg+xml"
-            href={withBase("/astro-server-islands.svg")}
+            href={withBase("/favicon/astro-server-islands-black.svg")}
+            data-light={withBase("/favicon/astro-server-islands-black.svg")}
+            data-dark={withBase("/favicon/astro-server-islands-white.svg")}
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
         <meta name="description" content={description} />
         <meta name="robots" content="noindex" />
+        <ThemeScript />
         <ClientRouter />
     </head>
 
-    <body class="min-h-dvh flex flex-col bg-gray-200">
+    <body class="min-h-dvh flex flex-col bg-gray-200 text-gray-900 dark:bg-black dark:text-white">
         <Header />
         <main class="container m-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-5 py-6">
             <slot />

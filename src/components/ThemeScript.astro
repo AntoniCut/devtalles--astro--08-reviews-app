@@ -1,0 +1,43 @@
+---
+
+/*
+    *  ----------------------------------------------------------------------  *
+    *  -----  ThemeScript.astro  --  /src/components/ThemeScript.astro  -----  *
+    *  ----------------------------------------------------------------------  *
+ */
+
+---
+
+
+
+<script is:inline>
+    /**
+     * ----------------------------
+     * -----  `applyTheme()`  -----
+     * ----------------------------
+     * - Aplica el tema guardado antes del primer pintado y tras cada swap.
+     * @return {void}
+     */
+    const applyTheme = () => {
+
+        //  -----  leer el tema persistido; por defecto queda el modo claro  -----
+        const theme = localStorage.getItem("theme");
+
+        //  -----  si el tema es oscuro, marcar el html  -----
+        if (theme === "dark")
+            //  -----  activar la clase dark  -----
+            document.documentElement.classList.add("dark");
+        //  -----  si no, dejar el modo claro  -----
+        else
+            //  -----  quitar la clase dark  -----
+            document.documentElement.classList.remove("dark");
+
+    };
+
+    //  -----  reaplicar el tema justo después del swap de ClientRouter  -----
+    document.addEventListener("astro:after-swap", applyTheme);
+
+    //  -----  aplicar el tema en la carga inicial  -----
+    applyTheme();
+
+</script>

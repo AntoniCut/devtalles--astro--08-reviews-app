@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+/* Dark mode por clase en <html>, para poder togglearlo a mano */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+    color-scheme: light;
+}
+
+html.dark {
+    color-scheme: dark;
+}
+
+::selection {
+    background: #93c5fd;
+    color: #1e3a8a;
+}
+
+html.dark ::selection {
+    background: #1d4ed8;
+    color: #eff6ff;
+}

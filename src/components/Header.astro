@@ -9,27 +9,168 @@
 /** - `prefijo de rutas públicas según el base de Astro` */
 import { withBase } from "@/src/consts";
 
+
+/** - `logo oscuro para el modo claro` */
+const logoLight = withBase("/favicon/astro-server-islands-black.svg");
+
+/** - `logo blanco para el modo oscuro` */
+const logoDark = withBase("/favicon/astro-server-islands-white.svg");
+
 ---
 
-<header class="w-full border-b border-gray-700 bg-gray-800">
+<header class="w-full border-b border-gray-700 bg-gray-800 dark:border-gray-700 dark:bg-gray-900">
 
-    <div class="container m-auto flex w-full max-w-5xl items-center px-5 py-3">
+    <div class="container m-auto flex w-full max-w-5xl items-center justify-between gap-3 px-5 py-3">
 
         <a
             href={withBase("/")}
             class="inline-flex items-center gap-3 rounded-md text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-100"
         >
             <img
-                src={withBase("/astro-server-islands.svg")}
+                src={logoLight}
                 alt=""
                 width="32"
                 height="32"
-                class="h-8 w-8 rounded-md"
+                class="h-8 w-8 rounded-md dark:hidden"
+            />
+            <img
+                src={logoDark}
+                alt=""
+                width="32"
+                height="32"
+                class="hidden h-8 w-8 rounded-md dark:block"
             />
             <span class="text-base font-semibold tracking-tight">
                 08 - Review App
             </span>
         </a>
+
+        <button
+            id="theme-toggle"
+            type="button"
+            class="rounded-md border border-gray-500 px-3 py-1.5 text-sm font-semibold text-white hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-100 dark:border-gray-400 dark:hover:bg-gray-800"
+            aria-pressed="false"
+        >
+            Modo oscuro
+        </button>
     </div>
 
 </header>
+
+
+
+<script>
+    /** - `clave de localStorage para el tema` */
+    const THEME_KEY = "theme";
+
+    /**
+     * -----------------------------
+     * -----  `isDarkTheme()`  -----
+     * -----------------------------
+     * - Indica si el documento está en modo oscuro.
+     * @return {boolean}
+     */
+    const isDarkTheme = (): boolean => {
+
+        //  -----  devolver si el html tiene la clase dark  -----
+        return document.documentElement.classList.contains("dark");
+
+    };
+
+    /**
+     * -----------------------------------
+     * -----  `syncThemeControls()`  -----
+     * -----------------------------------
+     * - Actualiza favicon, botón e iconos según el tema activo.
+     * @return {void}
+     */
+    const syncThemeControls = (): void => {
+
+        /** - `tema oscuro activo` */
+        const dark = isDarkTheme();
+
+        /** - `enlace del favicon en el head` */
+        const $favicon =
+            document.querySelector<HTMLLinkElement>("#app-favicon");
+
+        //  -----  si existe el favicon, cambiar el archivo según el tema  -----
+        if ($favicon) {
+            /** - `ruta del favicon claro u oscuro` */
+            const nextHref = dark
+                ? $favicon.dataset.dark
+                : $favicon.dataset.light;
+
+            //  -----  si hay ruta, aplicarla  -----
+            if (nextHref)
+                //  -----  actualizar el href del favicon  -----
+                $favicon.href = nextHref;
+        }
+
+        /** - `botón para alternar el tema` */
+        const $themeToggle =
+            document.querySelector<HTMLButtonElement>("#theme-toggle");
+
+        //  -----  si el botón está en la página, sincronizar texto y estado  -----
+        if ($themeToggle) {
+            //  -----  marcar si el modo oscuro está activo  -----
+            $themeToggle.setAttribute("aria-pressed", String(dark));
+
+            //  -----  el texto nombra la acción siguiente  -----
+            $themeToggle.textContent = dark ? "Modo claro" : "Modo oscuro";
+        }
+
+    };
+
+    /**
+     * -----------------------------
+     * -----  `toggleTheme()`  -----
+     * -----------------------------
+     * - Alterna entre modo claro y oscuro y lo persiste.
+     * @return {void}
+     */
+    const toggleTheme = (): void => {
+
+        /** - `nuevo valor de tema` */
+        const nextTheme = isDarkTheme() ? "light" : "dark";
+
+        //  -----  guardar el tema elegido  -----
+        localStorage.setItem(THEME_KEY, nextTheme);
+
+        //  -----  aplicar o quitar la clase dark  -----
+        document.documentElement.classList.toggle("dark", nextTheme === "dark");
+
+        //  -----  sincronizar favicon y botón  -----
+        syncThemeControls();
+
+    };
+
+    /**
+     * ---------------------------------
+     * -----  `bindThemeToggle()`  -----
+     * ---------------------------------
+     * - Engancha el botón y sincroniza el tema en cada carga de página.
+     * @return {void}
+     */
+    const bindThemeToggle = (): void => {
+
+        //  -----  sincronizar controles con el tema actual  -----
+        syncThemeControls();
+
+        /** - `botón para alternar el tema` */
+        const $themeToggle =
+            document.querySelector<HTMLButtonElement>("#theme-toggle");
+
+        //  -----  si no hay botón, salir  -----
+        if (!$themeToggle)
+            //  -----  no hay nada que enganchar  -----
+            return;
+
+        //  -----  escuchar el click para alternar el tema  -----
+        $themeToggle.addEventListener("click", toggleTheme);
+
+    };
+
+    //  -----  ClientRouter reemplaza el DOM: reenganchar en cada navegación  -----
+    document.addEventListener("astro:page-load", bindThemeToggle);
+
+</script>
